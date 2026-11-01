@@ -1,0 +1,235 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\dodoa\\OneDrive\\Desktop\\Pulse-.Net-Internship\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\services\\bookservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\services\\loanservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\services\\memberservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\repositories\\bookrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\entitiies\\enums\\bookstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\entitiies\\enums\\loanstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\entitiies\\premiummember.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\entitiies\\member.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\entitiies\\loan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\entitiies\\book.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\repositories\\loanrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\repositories\\memberrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|c:\\users\\dodoa\\source\\repos\\librarymanagmentsolution\\librarymanagment\\librarymanagment.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LoanService.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\LoanService.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\LoanService.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\LoanService.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\LoanService.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAAAFMAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T23:31:24.933Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Member.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Member.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Member.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Member.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Member.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T22:10:36.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Loan.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Loan.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Loan.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Loan.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Loan.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwBwAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T22:27:53.232Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Program.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Program.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Program.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Program.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB0AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T20:53:19.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BookService.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\BookService.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\BookService.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\BookService.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\BookService.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAIwCAAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T23:30:33.204Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "MemberRepository.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\MemberRepository.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\MemberRepository.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\MemberRepository.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\MemberRepository.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABIAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T22:41:52.127Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PremiumMember.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\PremiumMember.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\PremiumMember.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\PremiumMember.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\PremiumMember.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAsAAAB2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T22:23:36.532Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Book.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Book.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Book.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Book.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Book.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAoAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T22:03:42.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BookRepository.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\BookRepository.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\BookRepository.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\BookRepository.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\BookRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T22:41:34.338Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LoanStatus.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Enums\\LoanStatus.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Enums\\LoanStatus.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Enums\\LoanStatus.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Enums\\LoanStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T22:38:29.483Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BookStatus.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Enums\\BookStatus.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Enums\\BookStatus.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Enums\\BookStatus.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Entitiies\\Enums\\BookStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T22:04:26.725Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MemberService.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\MemberService.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\MemberService.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\MemberService.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Services\\MemberService.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAcAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T23:31:17.109Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "LoanRepository.cs",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\LoanRepository.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\LoanRepository.cs",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\LoanRepository.cs",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\Repositories\\LoanRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-25T23:12:18.02Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "LibraryManagment.csproj",
+              "DocumentMoniker": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\LibraryManagment.csproj",
+              "RelativeDocumentMoniker": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\LibraryManagment.csproj",
+              "ToolTip": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\LibraryManagment.csproj",
+              "RelativeToolTip": "..\\..\\..\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\LibraryManagment.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-10-25T22:03:04.177Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
