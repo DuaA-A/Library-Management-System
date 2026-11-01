@@ -1,0 +1,16 @@
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\obj\Debug\net10.0\LibraryManagment.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\obj\Debug\net10.0\LibraryManagment.AssemblyInfoInputs.cache
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\obj\Debug\net10.0\LibraryManagment.AssemblyInfo.cs
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\obj\Debug\net10.0\LibraryManagment.csproj.CoreCompileInputs.cache
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\bin\Debug\net10.0\LibraryManagment.exe
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\bin\Debug\net10.0\LibraryManagment.deps.json
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\bin\Debug\net10.0\LibraryManagment.runtimeconfig.json
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\bin\Debug\net10.0\LibraryManagment.runtimeconfig.dev.json
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\bin\Debug\net10.0\LibraryManagment.dll
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\bin\Debug\net10.0\LibraryManagment.pdb
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\obj\Debug\net10.0\LibraryManagment.dll
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\obj\Debug\net10.0\refint\LibraryManagment.dll
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\obj\Debug\net10.0\LibraryManagment.pdb
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\obj\Debug\net10.0\LibraryManagment.genruntimeconfig.cache
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\obj\Debug\net10.0\ref\LibraryManagment.dll
+C:\Users\dodoa\source\repos\LibraryManagmentSolution\LibraryManagment\obj\Debug\net10.0\LibraryM.828A6B0A.Up2Date
