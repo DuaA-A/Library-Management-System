@@ -1,0 +1,37 @@
+# Visual Studio cache/options directory
+.vs/
+
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache directory
+.vs/
+
+# Rider
+.idea/
+*.sln.iml
+
+# Environment files
+.env
+
+# NuGet
+*.nupkg
+*.nuget.props
+*.nuget.targets
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db

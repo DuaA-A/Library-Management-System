@@ -21,19 +21,19 @@ namespace LibraryManagment.Services{
 
         public string BorrowBook(String isbn, Guid memberId){
             var bookExists = bookRepo.GetAllBooks().Any(b => b.ISBN == isbn);
-            if (!bookExists){
+            if (!bookExists)
                 return $"Book with ISBN '{isbn}' not found.";
-            }
+
             var memberExists = memberRepo.GetAllMembers().Any(m => m.MemberId == memberId);
-            if (!memberExists){
+            if (!memberExists)
                 return $"Member with ID '{memberId}' not found.";
-            }
+
             var book = bookRepo.GetBookById(isbn);
             var member = memberRepo.GetMemberById(memberId);
             
             if (book == null) return "Book not found";
             if (member == null) return "Member not found";
-            if (book.Status != Entitiies.Enums.BookStatus.Available)
+            if (!book.IsAvailable)
                 return "Book is not available for borrowing";
 
             int ActiveCount = 0;
@@ -44,9 +44,12 @@ namespace LibraryManagment.Services{
             if (ActiveCount >= member.maxBorrowedBooks)
                 return "Member has reached the maximum number of borrowed books";
 
-            Loan NewLoan = new Loan(book, member, DateTime.Today);
-            loanRepo.AddLoan(NewLoan);
-            book.Status = BookStatus.Borrowed;
+            Loan NewLoan = new Loan(book, member, DateTime.Today, DateTime.Today.AddDays(14));
+
+            if (!loanRepo.AddLoan(NewLoan))
+                return "Loan could not be added.";
+
+            book.IsAvailable = false;
 
 
             return $"{book.Title} Borrowed successfully by {member.Name}. Due date is {NewLoan.DueDate}";
@@ -70,8 +73,8 @@ namespace LibraryManagment.Services{
             if (activeLoan == null)
                 return "No active loan found for this book and member";
 
-            activeLoan.Return();
-            book.Status = Entitiies.Enums.BookStatus.Available;
+            book.IsAvailable = true;
+            activeLoan.ActualReturnDate = DateTime.Today;
 
             return $"{book.Title} returned successfully by {member.Name}.";
         }
@@ -84,14 +87,15 @@ namespace LibraryManagment.Services{
             List<Loan> active = new List<Loan>();
             
             foreach(var loan in loanRepo.GetAllLoans())
-                if(loan.Member.MemberId == memberId && loan.Status == Entitiies.Enums.LoanStatus.Active)
+                if(loan.Member.MemberId == memberId && loan.Status == LoanStatus.Active)
                     active.Add(loan);
             return active;
         }
     
 
         public List<Loan> GetOverdueLoans(){
-            return loanRepo.GetAllLoans().Where(loan => loan.IsOverdue).ToList();
+
+            return loanRepo.GetAllLoans().Where(loan => loan.Status == LoanStatus.Active && loan.DueDate < DateTime.Today).ToList();
         }
 
 

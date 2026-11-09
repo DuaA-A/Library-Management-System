@@ -1,10 +1,26 @@
-﻿using LibraryManagment.Entitiies;
+﻿using LibraryManagment.Data;
+using LibraryManagment.Entitiies;
 using LibraryManagment.Repositories;
 using LibraryManagment.Services;
+using Microsoft.EntityFrameworkCore;
 
-var bookRepo = new BookRepository();
-var memberRepo = new MemberRepository();
-var loanRepo = new LoanRepository();
+string connectionString =
+    "Host=localhost;Port=5432;Database=LibraryManagementDb;Username=postgres;Password=1234";
+
+var options = new DbContextOptionsBuilder<LibraryDbContext>()
+    .UseNpgsql(connectionString)
+    .Options;
+
+using var dbContext = new LibraryDbContext(options);
+
+if (!dbContext.Database.CanConnect()){
+    Console.WriteLine("Could not connect to PostgreSQL.");
+    return;
+}
+
+var bookRepo = new BookRepository(dbContext);
+var memberRepo = new MemberRepository(dbContext);
+var loanRepo = new LoanRepository(dbContext);
 
 var bookService = new BookService(bookRepo);
 var memberService = new MemberService(memberRepo);
@@ -12,7 +28,7 @@ var loanService = new LoanService(loanRepo, bookRepo, memberRepo);
 
 bool running = true;
 while (running){
-    Console.WriteLine("\n------------- LIBRARY MANAGEMENT---------------");
+    Console.WriteLine("\n LIBRARY MANAGEMENT");
     Console.WriteLine("1. Add Book");
     Console.WriteLine("2. List All Books");
     Console.WriteLine("3. Search Books");
@@ -44,7 +60,10 @@ while (running){
                 break;
             }
             foreach (var book in books)
-                Console.WriteLine($"[{book.Status}] {book.Title} by {book.Author} | ISBN: {book.ISBN}");
+            {
+                string availability = book.IsAvailable ? "Available" : "Borrowed";
+                Console.WriteLine($"[{availability}] {book.Title} by {book.Author} | ISBN: {book.ISBN}");
+            }
             break;
 
         case "3":
@@ -61,9 +80,8 @@ while (running){
         case "4":
             Console.Write("Name: "); string name = Console.ReadLine()!;
             Console.Write("Type (1=Regular, 2=Premium): "); string type = Console.ReadLine()!;
-            Member member = type == "2"
-                ? new PremiumMember(Guid.NewGuid().ToString(), name)
-                : new Member(name);
+            bool isPremiumMember = type == "2";
+            Member member = new Member(name, isPremiumMember);
             memberService.AddMember(member);
             Console.WriteLine($"Member registered. ID: {member.MemberId}");
             break;

@@ -11,11 +11,16 @@ namespace LibraryManagment.Services{
         public BookService(BookRepository bookRepo){
             _bookRepo = bookRepo;
         }
-
-
         public string AddBook(Book book) {  
-            //add conditions check
-            _bookRepo.AddBook(book);
+            if (book == null)
+                return "Book cannot be null.";
+
+            if (string.IsNullOrWhiteSpace(book.ISBN))
+                return "Book ISBN cannot be empty.";
+
+            if (!_bookRepo.AddBook(book))
+                return $"A book with ISBN '{book.ISBN}' already exists.";
+
             return $"book {book.Title} added successfully";
         }
         
@@ -30,16 +35,13 @@ namespace LibraryManagment.Services{
         }
         
         
-        public List<Book> SearchBooks(string query){//query is missleading
+        public List<Book> SearchBooks(string key){
             
             List<Book> results = new List<Book>();
             foreach (Book book in _bookRepo.GetAllBooks()){
-                if (book.Title.Contains(query) || book.Author.Contains(query))
+                if (book.Title.Contains(key) || book.Author.Contains(key))
                     results.Add(book);
             }
-
-            
-
             return results;
         }
 

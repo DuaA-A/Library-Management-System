@@ -1,21 +1,47 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using LibraryManagment.Entitiies;
+﻿using LibraryManagment.Entitiies;
+using LibraryManagment.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagment.Repositories{
     public class BookRepository{
-        private List<Book> Books = new List<Book>();
+        private readonly LibraryDbContext _context;
 
-        public void AddBook(Book book){
-            Books.Add(book);
+        public BookRepository(LibraryDbContext context){
+            _context = context;
+        }
+
+        public bool AddBook(Book book){
+            if (book == null)
+                return false;
+
+            if (string.IsNullOrWhiteSpace(book.ISBN))
+                return false;
+
+            string isbn = book.ISBN.Trim().ToLower();
+
+            if (_context.Books.Any(existingBook =>
+                    existingBook.ISBN.ToLower() == isbn))
+                return false;
+
+            _context.Books.Add(book);
+            _context.SaveChanges();
+            return true;
         }
 
         public List<Book> GetAllBooks(){
-            return Books;
+            return _context.Books
+                .AsNoTracking()
+                .ToList();
         }
+
         public Book? GetBookById(string isbn){ 
-            return Books.Find(b => b.ISBN == isbn);
+            if (string.IsNullOrWhiteSpace(isbn))
+                return null;
+
+            string normalizedIsbn = isbn.Trim().ToLower();
+
+            return _context.Books.FirstOrDefault(book =>
+                book.ISBN.ToLower() == normalizedIsbn);
         }
 
 
