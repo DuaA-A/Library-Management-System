@@ -11,18 +11,6 @@ namespace LibraryManagment.Repositories{
         }
 
         public bool AddBook(Book book){
-            if (book == null)
-                return false;
-
-            if (string.IsNullOrWhiteSpace(book.ISBN))
-                return false;
-
-            string isbn = book.ISBN.Trim().ToLower();
-
-            if (_context.Books.Any(existingBook =>
-                    existingBook.ISBN.ToLower() == isbn))
-                return false;
-
             _context.Books.Add(book);
             _context.SaveChanges();
             return true;

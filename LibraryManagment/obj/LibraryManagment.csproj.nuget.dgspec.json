@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\LibraryManagment.csproj": {}
+    "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\LibraryManagment\\LibraryManagment.csproj": {}
   },
   "projects": {
-    "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\LibraryManagment.csproj": {
+    "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\LibraryManagment\\LibraryManagment.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\LibraryManagment.csproj",
+        "projectUniqueName": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\LibraryManagment\\LibraryManagment.csproj",
         "projectName": "LibraryManagment",
-        "projectPath": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\LibraryManagment.csproj",
-        "packagesPath": "C:\\Users\\dodoa\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\dodoa\\source\\repos\\LibraryManagmentSolution\\LibraryManagment\\obj\\",
+        "projectPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\LibraryManagment\\LibraryManagment.csproj",
+        "packagesPath": "C:\\Users\\duaa.abdelazim\\.nuget\\packages\\",
+        "outputPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\LibraryManagment\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\dodoa\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\duaa.abdelazim\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -45,12 +45,38 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "DotNetEnv": {
+              "target": "Package",
+              "version": "[3.2.0, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.14, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.14, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.14, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[10.0.3, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -67,7 +93,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100-rc.2.26504.105/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

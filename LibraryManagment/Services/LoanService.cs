@@ -94,7 +94,8 @@ namespace LibraryManagment.Services{
     
 
         public List<Loan> GetOverdueLoans(){
-
+            if (loanRepo.GetAllLoans() == null)
+                return new List<Loan>();
             return loanRepo.GetAllLoans().Where(loan => loan.Status == LoanStatus.Active && loan.DueDate < DateTime.Today).ToList();
         }
 

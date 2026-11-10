@@ -11,18 +11,6 @@ namespace LibraryManagment.Repositories{
         }
 
         public bool AddLoan(Loan loan){
-            if (loan == null)
-                return false;
-
-            if (loan.Book == null || loan.Member == null)
-                return false;
-
-            if (loan.LoanId == Guid.Empty)
-                return false;
-
-            if (_context.Loans.Any(existingLoan => existingLoan.LoanId == loan.LoanId))
-                return false;
-
             _context.Loans.Add(loan);
 
             _context.SaveChanges();

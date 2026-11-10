@@ -15,11 +15,7 @@ namespace LibraryManagment.Repositories{
         }
 
         public bool AddMember(Member member){
-            if (member == null)
-                return false;
-
             _context.Members.Add(member);
-
             _context.SaveChanges();
 
             return true;
@@ -31,9 +27,6 @@ namespace LibraryManagment.Repositories{
 
 
         public Member? GetMemberById(Guid memberId){
-            if (memberId == Guid.Empty)
-                return null;
-
             return _context.Members.FirstOrDefault(m => m.MemberId == memberId);
         }
     }

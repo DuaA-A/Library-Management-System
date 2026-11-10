@@ -1,8 +1,9 @@
-﻿using LibraryManagment.Repositories;
+﻿using LibraryManagment.Entitiies;
+using LibraryManagment.Repositories;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using LibraryManagment.Entitiies;
 
 namespace LibraryManagment.Services{
     public class BookService{
@@ -11,7 +12,9 @@ namespace LibraryManagment.Services{
         public BookService(BookRepository bookRepo){
             _bookRepo = bookRepo;
         }
-        public string AddBook(Book book) {  
+        public string AddBook(Book book) {
+
+            string isbn = book.ISBN.Trim().ToLower();
             if (book == null)
                 return "Book cannot be null.";
 
@@ -31,6 +34,8 @@ namespace LibraryManagment.Services{
 
 
         public Book? GetBookById(string isbn){
+            if (string.IsNullOrWhiteSpace(isbn))
+                return null;
             return _bookRepo.GetBookById(isbn);
         }
         
@@ -38,10 +43,10 @@ namespace LibraryManagment.Services{
         public List<Book> SearchBooks(string key){
             
             List<Book> results = new List<Book>();
-            foreach (Book book in _bookRepo.GetAllBooks()){
+            foreach (Book book in _bookRepo.GetAllBooks())
                 if (book.Title.Contains(key) || book.Author.Contains(key))
                     results.Add(book);
-            }
+
             return results;
         }
 

@@ -13,6 +13,10 @@ namespace LibraryManagment.Services{
         }
 
         public void AddMember(Member member){
+            if(member == null)
+                throw new ArgumentNullException(nameof(member), "Member cannot be null.");
+            if (string.IsNullOrWhiteSpace(member.Name))
+                throw new ArgumentException("Member name cannot be empty.", nameof(member.Name));
             _memberRepo.AddMember(member);
         }
 
@@ -21,6 +25,8 @@ namespace LibraryManagment.Services{
         }
 
         public Member? GetMemberById(Guid memberId){
+            if(memberId == Guid.Empty)
+                throw new ArgumentException("Member ID cannot be empty.", nameof(memberId));
             return _memberRepo.GetMemberById(memberId);
         }
 
