@@ -1,9 +1,9 @@
-﻿using LibraryManagment.Entitiies.Enums;
+﻿using DataLayer.Entitiies.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace LibraryManagment.Entitiies{
+namespace DataLayer.Entitiies{
     public class Book{
         public Guid BookId { get; private set; }
         public string ISBN { get; set; }// not an id, and don't let the user( business has a control on the data inputed in the database, may put duplicate, wrong isbn then this is not a a unique correct represent of the id

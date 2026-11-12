@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using LibraryManagment.Data;
-using LibraryManagment.Entitiies;
+using DataLayer.Data;
+using DataLayer.Entitiies;
 using Microsoft.EntityFrameworkCore;
 
-namespace LibraryManagment.Repositories{
+namespace DataLayer.Repositories{
     public class MemberRepository{
         private readonly LibraryDbContext _context;
 
@@ -15,7 +15,8 @@ namespace LibraryManagment.Repositories{
         }
 
         public bool AddMember(Member member){
-            _context.Members.Add(member);
+
+            _context.Members.Add(member);//add try catch
             _context.SaveChanges();
 
             return true;

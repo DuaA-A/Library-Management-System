@@ -1,8 +1,8 @@
-﻿using LibraryManagment.Data;
-using LibraryManagment.Entitiies;
-using LibraryManagment.Repositories;
-using LibraryManagment.Services;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using DataLayer.Data;
+using DataLayer.Entitiies;
+using DataLayer.Repositories;
+using BusinessLayer.Services;
 
 string connectionString =
     "Host=localhost;Port=5432;Database=LibraryManagementDb;Username=postgres;Password=1234";
@@ -17,7 +17,7 @@ if (!dbContext.Database.CanConnect()){
     Console.WriteLine("Could not connect to PostgreSQL.");
     return;
 }
-
+//unit of work
 var bookRepo = new BookRepository(dbContext);
 var memberRepo = new MemberRepository(dbContext);
 var loanRepo = new LoanRepository(dbContext);
@@ -59,8 +59,7 @@ while (running){
                 Console.WriteLine("No books found.");
                 break;
             }
-            foreach (var book in books)
-            {
+            foreach (var book in books){
                 string availability = book.IsAvailable ? "Available" : "Borrowed";
                 Console.WriteLine($"[{availability}] {book.Title} by {book.Author} | ISBN: {book.ISBN}");
             }
@@ -81,7 +80,7 @@ while (running){
             Console.Write("Name: "); string name = Console.ReadLine()!;
             Console.Write("Type (1=Regular, 2=Premium): "); string type = Console.ReadLine()!;
             bool isPremiumMember = type == "2";
-            Member member = new Member(name, isPremiumMember);
+            Member member = new Member(name, isPremiumMember);//add validation on the length 
             memberService.AddMember(member);
             Console.WriteLine($"Member registered. ID: {member.MemberId}");
             break;

@@ -1,7 +1,7 @@
-﻿using LibraryManagment.Entitiies;
+﻿using DataLayer.Entitiies;
 using Microsoft.EntityFrameworkCore;
 
-namespace LibraryManagment.Data;
+namespace DataLayer.Data;
 
 public class LibraryDbContext : DbContext{
     public LibraryDbContext(DbContextOptions<LibraryDbContext> options): base(options){

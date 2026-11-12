@@ -1,8 +1,8 @@
-﻿using LibraryManagment.Entitiies;
-using LibraryManagment.Data;
+﻿using DataLayer.Entitiies;
+using DataLayer.Data;
 using Microsoft.EntityFrameworkCore;
 
-namespace LibraryManagment.Repositories{
+namespace DataLayer.Repositories{
     public class BookRepository{
         private readonly LibraryDbContext _context;
 
@@ -18,7 +18,7 @@ namespace LibraryManagment.Repositories{
 
         public List<Book> GetAllBooks(){
             return _context.Books
-                .AsNoTracking()
+                .AsNoTracking()//why not used when changing 
                 .ToList();
         }
 

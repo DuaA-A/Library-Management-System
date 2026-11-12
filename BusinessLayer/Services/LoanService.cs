@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using LibraryManagment.Entitiies;
-using LibraryManagment.Entitiies.Enums;
-using LibraryManagment.Repositories;
+using DataLayer.Entitiies;
+using DataLayer.Entitiies.Enums;
+using DataLayer.Repositories;
 
-namespace LibraryManagment.Services{
+namespace BusinessLayer.Services{
     public class LoanService{
         private LoanRepository loanRepo;
         private BookRepository bookRepo;
@@ -38,7 +38,7 @@ namespace LibraryManagment.Services{
 
             int ActiveCount = 0;
             foreach (var Loan in loanRepo.GetAllLoans())
-                if (Loan.Member.MemberId == memberId && Loan.Status == Entitiies.Enums.LoanStatus.Active)
+                if (Loan.Member.MemberId == memberId && Loan.Status == LoanStatus.Active)
                     ActiveCount++;
 
             if (ActiveCount >= member.maxBorrowedBooks)
@@ -65,7 +65,7 @@ namespace LibraryManagment.Services{
 
             Loan? activeLoan = null;
             foreach (var loan in loanRepo.GetAllLoans())
-                if (loan.Book.ISBN == isbn && loan.Member.MemberId == memberId && loan.Status == Entitiies.Enums.LoanStatus.Active){
+                if (loan.Book.ISBN == isbn && loan.Member.MemberId == memberId && loan.Status == LoanStatus.Active){
                     activeLoan = loan;
                     break;
                 }

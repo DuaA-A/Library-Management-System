@@ -1,11 +1,11 @@
-﻿using LibraryManagment.Entitiies;
-using LibraryManagment.Repositories;
+﻿using DataLayer.Entitiies;
+using DataLayer.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace LibraryManagment.Services{
+namespace BusinessLayer.Services{
     public class BookService{
         private BookRepository _bookRepo;
 

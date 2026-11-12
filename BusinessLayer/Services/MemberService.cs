@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using LibraryManagment.Repositories;
-using LibraryManagment.Entitiies;
+using DataLayer.Repositories;
+using DataLayer.Entitiies;
 
-namespace LibraryManagment.Services{
-    internal class MemberService{
+namespace BusinessLayer.Services{
+    public class MemberService{
         private MemberRepository _memberRepo;
 
         public MemberService(MemberRepository memberRepo){
@@ -17,6 +17,11 @@ namespace LibraryManagment.Services{
                 throw new ArgumentNullException(nameof(member), "Member cannot be null.");
             if (string.IsNullOrWhiteSpace(member.Name))
                 throw new ArgumentException("Member name cannot be empty.", nameof(member.Name));
+            if(member.isPremiumMember)
+                member.maxBorrowedBooks = 5;
+            else
+                member.maxBorrowedBooks = 3;
+
             _memberRepo.AddMember(member);
         }
 

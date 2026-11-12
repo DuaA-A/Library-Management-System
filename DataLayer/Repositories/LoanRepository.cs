@@ -1,8 +1,8 @@
-﻿using LibraryManagment.Data;
-using LibraryManagment.Entitiies;
+﻿using DataLayer.Data;
+using DataLayer.Entitiies;
 using Microsoft.EntityFrameworkCore;
 
-namespace LibraryManagment.Repositories{
+namespace DataLayer.Repositories{
     public class LoanRepository{
         private readonly LibraryDbContext _context;
 
@@ -12,9 +12,7 @@ namespace LibraryManagment.Repositories{
 
         public bool AddLoan(Loan loan){
             _context.Loans.Add(loan);
-
             _context.SaveChanges();
-
             return true;
         }
 
@@ -23,7 +21,7 @@ namespace LibraryManagment.Repositories{
                 .Include(l => l.Book)
                 .Include(l => l.Member)
                 .AsNoTracking()
-                .ToList();
+                .ToList(); // put them in the memory
         }
         public Loan? GetLoanById(Guid loanId){
             if (loanId == Guid.Empty)
