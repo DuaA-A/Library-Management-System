@@ -2,4 +2,5 @@
   <Project Path="BusinessLayer/BusinessLayer.csproj" Id="435e5cd0-6605-4432-9bec-a612a27a00af" />
   <Project Path="DataLayer/DataAccessLayer.csproj" Id="589e8240-8dce-4356-aca0-c9dcbeb5387f" />
   <Project Path="LibraryManagment/LibraryManagment.csproj" />
+  <Project Path="BusinessAcessLayer/BusinessAcessLayer.csproj" />
 </Solution>

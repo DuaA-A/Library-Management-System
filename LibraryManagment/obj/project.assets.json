@@ -1642,6 +1642,7 @@
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
           "DataAccessLayer": "1.0.0",
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.0",
           "Microsoft.EntityFrameworkCore": "10.0.14"
         },
         "compile": {

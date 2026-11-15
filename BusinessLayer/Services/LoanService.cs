@@ -1,107 +1,86 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.Text;
+using System.Linq;
 using DataAccessLayer.Entitiies;
 using DataAccessLayer.Entitiies.Enums;
 using DataAccessLayer.Repositories;
 
-namespace BusinessLayer.Services{
-    public class LoanService{
-        private LoanRepository loanRepo;
-        private BookRepository bookRepo;
-        private MemberRepository memberRepo;
+namespace BusinessLayer.Services
+{
+    public class LoanService
+    {
+        private readonly LoanRepository loanRepo;
+        private readonly BookRepository bookRepo;
+        private readonly MemberRepository memberRepo;
 
-        public LoanService(LoanRepository loanRepo, BookRepository bookRepo, MemberRepository memberRepo){
+        public LoanService(LoanRepository loanRepo, BookRepository bookRepo, MemberRepository memberRepo)
+        {
             this.loanRepo = loanRepo;
             this.bookRepo = bookRepo;
             this.memberRepo = memberRepo;
         }
 
-
-        public string BorrowBook(String isbn, Guid memberId){
-            var bookExists = bookRepo.GetAllBooks().Any(b => b.ISBN == isbn);
-            if (!bookExists)
+        public string BorrowBook(string isbn, Guid memberId)
+        {
+            var book = bookRepo.GetBookById(isbn);
+            if (book == null)
                 return $"Book with ISBN '{isbn}' not found.";
 
-            var memberExists = memberRepo.GetAllMembers().Any(m => m.MemberId == memberId);
-            if (!memberExists)
+            var member = memberRepo.GetMemberById(memberId);
+            if (member == null)
                 return $"Member with ID '{memberId}' not found.";
 
-            var book = bookRepo.GetBookById(isbn);
-            var member = memberRepo.GetMemberById(memberId);
-            
-            if (book == null) return "Book not found";
-            if (member == null) return "Member not found";
-            if (!book.IsAvailable)
-                return "Book is not available for borrowing";
+            if (book.AvailableCopies <= 0)
+                return "Book is not available for borrowing (no copies remaining).";
 
-            int ActiveCount = 0;
-            foreach (var Loan in loanRepo.GetAllLoans())
-                if (Loan.Member.MemberId == memberId && Loan.Status == LoanStatus.Active)
-                    ActiveCount++;
+            int activeCount = loanRepo.GetActiveLoansByMemberId(memberId).Count;
+            if (activeCount >= member.MaxBorrowedBooks)
+                return $"Member has reached the maximum number of borrowed books ({member.MaxBorrowedBooks}).";
 
-            if (ActiveCount >= member.maxBorrowedBooks)
-                return "Member has reached the maximum number of borrowed books";
+            var newLoan = new Loan(book.BookId, memberId, DateTime.UtcNow, DateTime.UtcNow.AddDays(14));
 
-            Loan NewLoan = new Loan(book, member, DateTime.Today, DateTime.Today.AddDays(14));
-
-            if (!loanRepo.AddLoan(NewLoan))
+            if (!loanRepo.AddLoan(newLoan))
                 return "Loan could not be added.";
 
-            book.IsAvailable = false;
+            book.AvailableCopies -= 1;
+            bookRepo.UpdateBook(book);
 
-
-            return $"{book.Title} Borrowed successfully by {member.Name}. Due date is {NewLoan.DueDate}";
+            string memberName = member.User?.FullName ?? "Member";
+            return $"{book.Title} borrowed successfully by {memberName}. Due date is {newLoan.DueDate:yyyy-MM-dd}.";
         }
 
-
-        public string ReturnBook(string isbn, Guid memberId){
+        public string ReturnBook(string isbn, Guid memberId)
+        {
             var book = bookRepo.GetBookById(isbn);
+            if (book == null) return "Book not found.";
+
             var member = memberRepo.GetMemberById(memberId);
+            if (member == null) return "Member not found.";
 
-            if (book == null) return "Book not found";
-            if (member == null) return "Member not found";
-
-            Loan? activeLoan = null;
-            foreach (var loan in loanRepo.GetAllLoans())
-                if (loan.Book.ISBN == isbn && loan.Member.MemberId == memberId && loan.Status == LoanStatus.Active){
-                    activeLoan = loan;
-                    break;
-                }
+            var activeLoan = loanRepo.GetAllLoans()
+                .FirstOrDefault(l => l.BookId == book.BookId && l.MemberId == memberId && l.Status == LoanStatus.Active);
 
             if (activeLoan == null)
-                return "No active loan found for this book and member";
+                return "No active loan found for this book and member.";
 
-            book.IsAvailable = true;
-            activeLoan.ActualReturnDate = DateTime.Today;
+            bool returned = loanRepo.ReturnLoan(activeLoan.LoanId, DateTime.UtcNow);
+            if (!returned)
+                return "Failed to process the return.";
 
-            return $"{book.Title} returned successfully by {member.Name}.";
+            string memberName = member.User?.FullName ?? "Member";
+            return $"{book.Title} returned successfully by {memberName}.";
         }
 
-
-        public List<Loan> GetActiveLoans(Guid memberId){
-            var member = memberRepo.GetMemberById(memberId);
-            if (member == null) return new List<Loan>();
-
-            List<Loan> active = new List<Loan>();
-            
-            foreach(var loan in loanRepo.GetAllLoans())
-                if(loan.Member.MemberId == memberId && loan.Status == LoanStatus.Active)
-                    active.Add(loan);
-            return active;
-        }
-    
-
-        public List<Loan> GetOverdueLoans(){
-            if (loanRepo.GetAllLoans() == null)
-                return new List<Loan>();
-            return loanRepo.GetAllLoans().Where(loan => loan.Status == LoanStatus.Active && loan.DueDate < DateTime.Today).ToList();
+        public List<Loan> GetActiveLoans(Guid memberId)
+        {
+            return loanRepo.GetActiveLoansByMemberId(memberId);
         }
 
-
-    
+        public List<Loan> GetOverdueLoans()
+        {
+            return loanRepo.GetAllLoans()
+                .Where(loan => loan.Status == LoanStatus.Active && loan.DueDate < DateTime.UtcNow)
+                .ToList();
+        }
     }
-
-
 }

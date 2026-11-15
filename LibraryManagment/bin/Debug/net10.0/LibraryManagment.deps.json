@@ -123,28 +123,28 @@
           }
         }
       },
-      "Microsoft.AspNetCore.Cryptography.Internal/2.3.10": {
+      "Microsoft.AspNetCore.Cryptography.Internal/10.0.0": {
         "runtime": {
-          "lib/netstandard2.0/Microsoft.AspNetCore.Cryptography.Internal.dll": {
-            "assemblyVersion": "2.3.10.0",
-            "fileVersion": "2.3.10.26110"
+          "lib/net10.0/Microsoft.AspNetCore.Cryptography.Internal.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
-      "Microsoft.AspNetCore.Cryptography.KeyDerivation/2.3.0": {
+      "Microsoft.AspNetCore.Cryptography.KeyDerivation/10.0.0": {
         "dependencies": {
-          "Microsoft.AspNetCore.Cryptography.Internal": "2.3.10"
+          "Microsoft.AspNetCore.Cryptography.Internal": "10.0.0"
         },
         "runtime": {
-          "lib/netstandard2.0/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll": {
-            "assemblyVersion": "2.3.0.0",
-            "fileVersion": "2.3.0.25014"
+          "lib/net10.0/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
       "Microsoft.AspNetCore.DataProtection/2.3.11": {
         "dependencies": {
-          "Microsoft.AspNetCore.Cryptography.Internal": "2.3.10",
+          "Microsoft.AspNetCore.Cryptography.Internal": "10.0.0",
           "Microsoft.AspNetCore.DataProtection.Abstractions": "2.3.10",
           "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.13",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.14",
@@ -245,15 +245,27 @@
       "Microsoft.AspNetCore.Identity/2.3.14": {
         "dependencies": {
           "Microsoft.AspNetCore.Authentication.Cookies": "2.3.13",
-          "Microsoft.AspNetCore.Cryptography.KeyDerivation": "2.3.0",
+          "Microsoft.AspNetCore.Cryptography.KeyDerivation": "10.0.0",
           "Microsoft.AspNetCore.Hosting.Abstractions": "2.3.13",
-          "Microsoft.Extensions.Identity.Core": "2.3.13",
+          "Microsoft.Extensions.Identity.Core": "10.0.0",
           "System.Security.Cryptography.Xml": "8.0.5"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.AspNetCore.Identity.dll": {
             "assemblyVersion": "2.3.14.0",
             "fileVersion": "2.3.14.26302"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.14",
+          "Microsoft.Extensions.Identity.Stores": "10.0.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -783,16 +795,29 @@
           }
         }
       },
-      "Microsoft.Extensions.Identity.Core/2.3.13": {
+      "Microsoft.Extensions.Identity.Core/10.0.0": {
         "dependencies": {
-          "Microsoft.AspNetCore.Cryptography.KeyDerivation": "2.3.0",
+          "Microsoft.AspNetCore.Cryptography.KeyDerivation": "10.0.0",
           "Microsoft.Extensions.Logging": "10.0.14",
           "Microsoft.Extensions.Options": "10.0.14"
         },
         "runtime": {
-          "lib/netstandard2.0/Microsoft.Extensions.Identity.Core.dll": {
-            "assemblyVersion": "2.3.13.0",
-            "fileVersion": "2.3.13.26246"
+          "lib/net10.0/Microsoft.Extensions.Identity.Core.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "Microsoft.Extensions.Identity.Stores/10.0.0": {
+        "dependencies": {
+          "Microsoft.Extensions.Caching.Abstractions": "10.0.14",
+          "Microsoft.Extensions.Identity.Core": "10.0.0",
+          "Microsoft.Extensions.Logging": "10.0.14"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Identity.Stores.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
           }
         }
       },
@@ -1131,6 +1156,7 @@
       "BusinessLayer/1.0.0": {
         "dependencies": {
           "DataAccessLayer": "1.0.0",
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.0",
           "Microsoft.EntityFrameworkCore": "10.0.14"
         },
         "runtime": {
@@ -1143,6 +1169,7 @@
       "DataAccessLayer/1.0.0": {
         "dependencies": {
           "Aspire.Npgsql.EntityFrameworkCore.PostgreSQL": "13.6.5",
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.0",
           "Npgsql": "10.0.3",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.3"
         },
@@ -1210,19 +1237,19 @@
       "path": "microsoft.aspnetcore.authentication.core/2.3.11",
       "hashPath": "microsoft.aspnetcore.authentication.core.2.3.11.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Cryptography.Internal/2.3.10": {
+    "Microsoft.AspNetCore.Cryptography.Internal/10.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-I8Vhw2Gk9Qk+UXkT69YcC1WRiKClibK0cSdeqMDne7Mb3/IEpPAwg84lMO9k+Mcz2dzVJrMr0WzvPVbPMKbvWg==",
-      "path": "microsoft.aspnetcore.cryptography.internal/2.3.10",
-      "hashPath": "microsoft.aspnetcore.cryptography.internal.2.3.10.nupkg.sha512"
+      "sha512": "sha512-jGlm8BsWcN1IIxLaxcHP6s0u2OEiBMa0HPCiWkMK7xox/h4WP2CRMyk7tV0cJC5LdM3JoR5UUqU2cxat6ElwlA==",
+      "path": "microsoft.aspnetcore.cryptography.internal/10.0.0",
+      "hashPath": "microsoft.aspnetcore.cryptography.internal.10.0.0.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Cryptography.KeyDerivation/2.3.0": {
+    "Microsoft.AspNetCore.Cryptography.KeyDerivation/10.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-S7pph0JuBkgNqtyiIdLtQ5icZxmpX502zxxvHuMtM5W7IR3CKl1r/Cup+i6+E6B7IF3BeZYF4O3RbcA108syig==",
-      "path": "microsoft.aspnetcore.cryptography.keyderivation/2.3.0",
-      "hashPath": "microsoft.aspnetcore.cryptography.keyderivation.2.3.0.nupkg.sha512"
+      "sha512": "sha512-Xo7cBZnUfe+i+rnfM+NH/KVD50BnBrfjsUBjMzjxAL0HdNAUcnhcx9/01o4CX7CKf+jc2bgvg+frlT4aJcVdyg==",
+      "path": "microsoft.aspnetcore.cryptography.keyderivation/10.0.0",
+      "hashPath": "microsoft.aspnetcore.cryptography.keyderivation.10.0.0.nupkg.sha512"
     },
     "Microsoft.AspNetCore.DataProtection/2.3.11": {
       "type": "package",
@@ -1286,6 +1313,13 @@
       "sha512": "sha512-u+4ETXD+mUeuYsUX79y6JlKHjcst/HYBpoUVjKIzJUyPdnpOXN+cyB1nH58A8fRnFxioaGAtaE4kB7JDTlMmAQ==",
       "path": "microsoft.aspnetcore.identity/2.3.14",
       "hashPath": "microsoft.aspnetcore.identity.2.3.14.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-mH1+58nbX5RWSd8hajSnXSdpQ1MN3oca488Zd+DvKX2nPTAyTVNRzubMV06BmPcjOZ9waLr/AjwcNiCQ8bCscQ==",
+      "path": "microsoft.aspnetcore.identity.entityframeworkcore/10.0.0",
+      "hashPath": "microsoft.aspnetcore.identity.entityframeworkcore.10.0.0.nupkg.sha512"
     },
     "Microsoft.AspNetCore.WebUtilities/10.0.15": {
       "type": "package",
@@ -1469,12 +1503,19 @@
       "path": "microsoft.extensions.hosting.abstractions/10.0.14",
       "hashPath": "microsoft.extensions.hosting.abstractions.10.0.14.nupkg.sha512"
     },
-    "Microsoft.Extensions.Identity.Core/2.3.13": {
+    "Microsoft.Extensions.Identity.Core/10.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-HElfkV/ddzAddIHNI3hF8+Tp4rTJ7psHdE0hbzC8M6xuj2ZDVrKGHFfd+R+w8yMWNkGaRFvCnJJmd40ZfPeSOw==",
-      "path": "microsoft.extensions.identity.core/2.3.13",
-      "hashPath": "microsoft.extensions.identity.core.2.3.13.nupkg.sha512"
+      "sha512": "sha512-EstJPVPxd71mTw5x4pbnUvSpPi3xWDNasM0QZx0p2J6bCxQkq7YNksRUJvOfFN28VCMrGRejnheNaGLDy/ROQQ==",
+      "path": "microsoft.extensions.identity.core/10.0.0",
+      "hashPath": "microsoft.extensions.identity.core.10.0.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Identity.Stores/10.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Rtg3Mjy13li7Lpim7qP+JN1pWXsBR/8mslLIhSMvt8WfojxkDlvUhVxY2leIVYnnl5igfixGLzjpC2soGhPCBw==",
+      "path": "microsoft.extensions.identity.stores/10.0.0",
+      "hashPath": "microsoft.extensions.identity.stores.10.0.0.nupkg.sha512"
     },
     "Microsoft.Extensions.Logging/10.0.14": {
       "type": "package",
