@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DataLayer.Entitiies.Enums{
+namespace DataAccessLayer.Entitiies.Enums{
     public enum LoanStatus{
         Active,
         Returned,

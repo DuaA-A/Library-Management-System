@@ -1,8 +1,8 @@
-﻿using DataLayer.Entitiies;
-using DataLayer.Data;
+﻿using DataAccessLayer.Entitiies;
+using DataAccessLayer.Data;
 using Microsoft.EntityFrameworkCore;
 
-namespace DataLayer.Repositories{
+namespace DataAccessLayer.Repositories{
     public class BookRepository{
         private readonly LibraryDbContext _context;
 

@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using DataLayer.Repositories;
-using DataLayer.Entitiies;
+using DataAccessLayer.Repositories;
+using DataAccessLayer.Entitiies;
 
 namespace BusinessLayer.Services{
     public class MemberService{

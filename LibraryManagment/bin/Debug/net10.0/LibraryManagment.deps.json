@@ -9,7 +9,7 @@
       "LibraryManagment/1.0.0": {
         "dependencies": {
           "BusinessLayer": "1.0.0",
-          "DataLayer": "1.0.0",
+          "DataAccessLayer": "1.0.0",
           "DotNetEnv": "3.2.0",
           "Microsoft.AspNetCore.Identity": "2.3.14",
           "Microsoft.AspNetCore.WebUtilities": "10.0.15",
@@ -1130,7 +1130,7 @@
       },
       "BusinessLayer/1.0.0": {
         "dependencies": {
-          "DataLayer": "1.0.0",
+          "DataAccessLayer": "1.0.0",
           "Microsoft.EntityFrameworkCore": "10.0.14"
         },
         "runtime": {
@@ -1140,14 +1140,14 @@
           }
         }
       },
-      "DataLayer/1.0.0": {
+      "DataAccessLayer/1.0.0": {
         "dependencies": {
           "Aspire.Npgsql.EntityFrameworkCore.PostgreSQL": "13.6.5",
           "Npgsql": "10.0.3",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.3"
         },
         "runtime": {
-          "DataLayer.dll": {
+          "DataAccessLayer.dll": {
             "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -1691,7 +1691,7 @@
       "serviceable": false,
       "sha512": ""
     },
-    "DataLayer/1.0.0": {
+    "DataAccessLayer/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

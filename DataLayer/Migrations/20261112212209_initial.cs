@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace DataLayer.Migrations
+namespace DataAccessLayer.Migrations
 {
     /// <inheritdoc />
     public partial class initial : Migration

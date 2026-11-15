@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using DataLayer.Data;
-using DataLayer.Entitiies;
-using DataLayer.Repositories;
+using DataAccessLayer.Data;
+using DataAccessLayer.Entitiies;
+using DataAccessLayer.Repositories;
 using BusinessLayer.Services;
 
 string connectionString =

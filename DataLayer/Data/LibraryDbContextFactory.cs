@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace DataLayer.Data;
+namespace DataAccessLayer.Data;
 
 public class LibraryDbContextFactory : IDesignTimeDbContextFactory<LibraryDbContext>
 {

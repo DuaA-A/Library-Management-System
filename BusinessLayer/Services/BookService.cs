@@ -1,5 +1,5 @@
-﻿using DataLayer.Entitiies;
-using DataLayer.Repositories;
+﻿using DataAccessLayer.Entitiies;
+using DataAccessLayer.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;

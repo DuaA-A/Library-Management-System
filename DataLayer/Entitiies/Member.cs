@@ -2,17 +2,18 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DataLayer.Entitiies{
+namespace DataAccessLayer.Entitiies{
     public class Member{
         public Guid MemberId { get; private set; }
-        public string Name { get; set; }
-        public int maxBorrowedBooks { get; set; } 
-        public bool isPremiumMember { get; set; } = false;
+        public int MaxBorrowedBooks { get; set; } 
+        public bool IsPremiumMember { get; set; } = false;
 
-        public Member( String name, bool isPremiumMember){
+        public Guid UserId { get; set; }
+        public ApplicationUser User { get; set; } = null!;
+        public ICollection<RentalRequest> RentalRequests { get; set; } = new List<RentalRequest>();
+        public Member( bool isPremiumMember){
             MemberId = Guid.NewGuid();
-            Name = name;
-            this.isPremiumMember = isPremiumMember;
+            this.IsPremiumMember = isPremiumMember;
         }
     }
 }

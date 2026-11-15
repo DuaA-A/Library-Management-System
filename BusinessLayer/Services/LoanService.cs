@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using DataLayer.Entitiies;
-using DataLayer.Entitiies.Enums;
-using DataLayer.Repositories;
+using DataAccessLayer.Entitiies;
+using DataAccessLayer.Entitiies.Enums;
+using DataAccessLayer.Repositories;
 
 namespace BusinessLayer.Services{
     public class LoanService{

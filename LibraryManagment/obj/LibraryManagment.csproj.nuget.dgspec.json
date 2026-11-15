@@ -33,8 +33,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataLayer.csproj": {
-                "projectPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataLayer.csproj"
+              "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataAccessLayer.csproj": {
+                "projectPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataAccessLayer.csproj"
               }
             }
           }
@@ -355,12 +355,12 @@
         }
       }
     },
-    "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataLayer.csproj": {
+    "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataAccessLayer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataLayer.csproj",
-        "projectName": "DataLayer",
-        "projectPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataLayer.csproj",
+        "projectUniqueName": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataAccessLayer.csproj",
+        "projectName": "DataAccessLayer",
+        "projectPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataAccessLayer.csproj",
         "packagesPath": "C:\\Users\\duaa.abdelazim\\.nuget\\packages\\",
         "outputPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\obj\\",
         "projectStyle": "PackageReference",
@@ -406,6 +406,10 @@
             "Aspire.Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
               "version": "[13.6.5, )"
+            },
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.0, )"
             },
             "Microsoft.EntityFrameworkCore.Tools": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
@@ -748,8 +752,8 @@
               "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\BusinessLayer.csproj": {
                 "projectPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\BusinessLayer.csproj"
               },
-              "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataLayer.csproj": {
-                "projectPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataLayer.csproj"
+              "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataAccessLayer.csproj": {
+                "projectPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\DataLayer\\DataAccessLayer.csproj"
               }
             }
           }
