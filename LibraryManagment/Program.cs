@@ -16,26 +16,21 @@ var options = new DbContextOptionsBuilder<LibraryDbContext>()
 
 using var dbContext = new LibraryDbContext(options);
 
-try
-{
-    if (!dbContext.Database.CanConnect())
-    {
+try{
+    if (!dbContext.Database.CanConnect()){
         Console.WriteLine("Could not connect to PostgreSQL. Please check your database server.");
         return;
     }
 }
-catch (Exception ex)
-{
+catch (Exception ex){
     Console.WriteLine($"Database connection check skipped/failed: {ex.Message}");
 }
 
-// Repositories
 var bookRepo = new BookRepository(dbContext);
 var memberRepo = new MemberRepository(dbContext);
 var loanRepo = new LoanRepository(dbContext);
 var rentalRepo = new RentalRequestRepository(dbContext);
 
-// Services
 var bookService = new BookService(bookRepo);
 var memberService = new MemberService(memberRepo);
 var loanService = new LoanService(loanRepo, bookRepo, memberRepo);

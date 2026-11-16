@@ -3,21 +3,17 @@ using System.Collections.Generic;
 using DataAccessLayer.Repositories;
 using DataAccessLayer.Entitiies;
 
-namespace BusinessLayer.Services
-{
-    public class MemberService
-    {
+namespace BusinessLayer.Services{
+    public class MemberService{
         private readonly MemberRepository _memberRepo;
 
-        public MemberService(MemberRepository memberRepo)
-        {
+        public MemberService(MemberRepository memberRepo){
             _memberRepo = memberRepo;
         }
 
-        public void AddMember(Member member)
-        {
+        public void AddMember(Member member){
             if (member == null)
-                throw new ArgumentNullException(nameof(member), "Member cannot be null.");
+                throw new ArgumentNullException(nameof(member), "member cannot be null");
 
             if (member.IsPremiumMember)
                 member.MaxBorrowedBooks = 5;
@@ -26,41 +22,36 @@ namespace BusinessLayer.Services
 
             bool added = _memberRepo.AddMember(member);
             if (!added)
-                throw new InvalidOperationException("Failed to register member.");
+                throw new InvalidOperationException("failed to register member");
         }
 
-        public Member CreateMemberForUser(Guid userId, bool isPremiumMember)
-        {
-            var member = new Member(isPremiumMember)
-            {
+        public Member CreateMemberForUser(Guid userId, bool isPremiumMember){
+            var member = new Member(isPremiumMember){
                 UserId = userId,
                 MaxBorrowedBooks = isPremiumMember ? 5 : 3
             };
 
             bool added = _memberRepo.AddMember(member);
             if (!added)
-                throw new InvalidOperationException("Failed to create member profile.");
+                throw new InvalidOperationException("failed to create member profile");
 
             return member;
         }
 
-        public List<Member> GetAllMembers()
-        {
-            return _memberRepo.GetAllMembers();
+        public List<Member> GetAllMembers(){
+            return _memberRepo.GetAllMembers();// add valifation
         }
 
-        public Member? GetMemberById(Guid memberId)
-        {
+        public Member? GetMemberById(Guid memberId){
             if (memberId == Guid.Empty)
-                throw new ArgumentException("Member ID cannot be empty.", nameof(memberId));
+                throw new ArgumentException("member id cannot be empty", nameof(memberId));
 
             return _memberRepo.GetMemberById(memberId);
         }
 
-        public Member? GetMemberByUserId(Guid userId)
-        {
+        public Member? GetMemberByUserId(Guid userId){
             if (userId == Guid.Empty)
-                throw new ArgumentException("User ID cannot be empty.", nameof(userId));
+                throw new ArgumentException("user id cannot be empty", nameof(userId));
 
             return _memberRepo.GetByUserId(userId);
         }

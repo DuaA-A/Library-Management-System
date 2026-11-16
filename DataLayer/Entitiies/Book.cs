@@ -10,7 +10,7 @@ namespace DataAccessLayer.Entitiies{
         public string Title { get; set; }
         public string Author { get; set; }
         //public bool IsAvailable { get; set; }// bool was enough
-        public int AvailableCopies { get; set; } // available copies of the book, if 0 then not available
+        public int AvailableCopies { get; set; } // available copies of the book, if 0 then not available so we don't need the bool isavailable
         private Book()
         {
             ISBN = null!;

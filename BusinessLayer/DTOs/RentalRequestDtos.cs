@@ -1,10 +1,8 @@
 using System;
 using DataAccessLayer.Entitiies.Enums;
 
-namespace BusinessLayer.DTOs
-{
-    public class RentalRequestDto
-    {
+namespace BusinessLayer.DTOs{
+    public class RentalRequestDto{
         public Guid RentalRequestId { get; set; }
         public Guid BookId { get; set; }
         public string BookTitle { get; set; } = string.Empty;
@@ -18,8 +16,7 @@ namespace BusinessLayer.DTOs
         public string StatusName => Status.ToString();
     }
 
-    public class CreateRentalRequestDto
-    {
+    public class CreateRentalRequestDto {
         public Guid BookId { get; set; }
     }
 }

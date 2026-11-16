@@ -6,35 +6,27 @@ using DataAccessLayer.Entitiies;
 using DataAccessLayer.Entitiies.Enums;
 using Microsoft.EntityFrameworkCore;
 
-namespace DataAccessLayer.Repositories
-{
-    public class LoanRepository
-    {
+namespace DataAccessLayer.Repositories{
+    public class LoanRepository{
         private readonly LibraryDbContext _context;
 
-        public LoanRepository(LibraryDbContext context)
-        {
+        public LoanRepository(LibraryDbContext context){
             _context = context;
         }
 
-        public bool AddLoan(Loan loan)
-        {
+        public bool AddLoan(Loan loan){
             if (loan == null) return false;
-
-            try
-            {
+            try{
                 _context.Loans.Add(loan);
                 _context.SaveChanges();
                 return true;
             }
-            catch (Exception)
-            {
+            catch (Exception){
                 return false;
             }
         }
 
-        public List<Loan> GetAllLoans()
-        {
+        public List<Loan> GetAllLoans(){
             return _context.Loans
                 .Include(l => l.Book)
                 .Include(l => l.Member)
@@ -43,8 +35,7 @@ namespace DataAccessLayer.Repositories
                 .ToList();
         }
 
-        public Loan? GetLoanById(Guid loanId)
-        {
+        public Loan? GetLoanById(Guid loanId){
             if (loanId == Guid.Empty)
                 return null;
 
@@ -55,8 +46,7 @@ namespace DataAccessLayer.Repositories
                 .FirstOrDefault(l => l.LoanId == loanId);
         }
 
-        public List<Loan> GetActiveLoansByMemberId(Guid memberId)
-        {
+        public List<Loan> GetActiveLoansByMemberId(Guid memberId){
             return _context.Loans
                 .Include(l => l.Book)
                 .Include(l => l.Member)
@@ -65,8 +55,7 @@ namespace DataAccessLayer.Repositories
                 .ToList();
         }
 
-        public bool ReturnLoan(Guid loanId, DateTime returnDate)
-        {
+        public bool ReturnLoan(Guid loanId, DateTime returnDate){
             var loan = _context.Loans
                 .Include(l => l.Book)
                 .FirstOrDefault(l => l.LoanId == loanId);
@@ -77,32 +66,25 @@ namespace DataAccessLayer.Repositories
             _context.Entry(loan).Property(l => l.Status).CurrentValue = LoanStatus.Returned;
 
             if (loan.Book != null)
-            {
                 loan.Book.AvailableCopies += 1;
-            }
-
             _context.SaveChanges();
             return true;
         }
 
-        public bool UpdateLoan(Loan loan)
-        {
+        public bool UpdateLoan(Loan loan){
             if (loan == null) return false;
 
-            try
-            {
+            try{
                 _context.Loans.Update(loan);
                 _context.SaveChanges();
                 return true;
             }
-            catch (Exception)
-            {
+            catch (Exception){
                 return false;
             }
         }
 
-        public int SaveChanges()
-        {
+        public int SaveChanges(){
             return _context.SaveChanges();
         }
     }

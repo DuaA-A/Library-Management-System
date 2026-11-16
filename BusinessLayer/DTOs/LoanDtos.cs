@@ -1,10 +1,8 @@
 using System;
 using DataAccessLayer.Entitiies.Enums;
 
-namespace BusinessLayer.DTOs
-{
-    public class LoanDto
-    {
+namespace BusinessLayer.DTOs {
+    public class LoanDto {
         public Guid LoanId { get; set; }
         public Guid BookId { get; set; }
         public string BookTitle { get; set; } = string.Empty;
