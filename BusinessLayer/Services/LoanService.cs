@@ -1,7 +1,8 @@
 using DataAccessLayer.Entitiies;
 using DataAccessLayer.Entitiies.Enums;
 using DataAccessLayer.Repositories;
-
+using BusinessLayer.DTOs.Requests;
+using BusinessLayer.DTOs.Responses;
 namespace BusinessLayer.Services{
     public class LoanService{
         private readonly LoanRepository loanRepo;
@@ -30,7 +31,14 @@ namespace BusinessLayer.Services{
             if (activeCount >= member.MaxBorrowedBooks)
                 return $"member has reached the maximum number of borrowed books ({member.MaxBorrowedBooks})";
 
-            var newLoan = new Loan(book.BookId, memberId, DateTime.UtcNow, DateTime.UtcNow.AddDays(14));
+            var newLoan = new Loan {
+                LoanId = Guid.NewGuid(),
+                BookId = book.BookId,
+                MemberId = memberId,
+                LoanDate = DateTime.UtcNow,
+                DueDate = DateTime.UtcNow.AddDays(14),
+                Status = LoanStatus.Active
+            };
 
             if (!loanRepo.AddLoan(newLoan))
                 return "loan could not be added";

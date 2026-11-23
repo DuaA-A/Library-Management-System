@@ -85,7 +85,7 @@ app.Use(async (context, next) => {
                 foreach (var r in roles)
                     claims.Add(new Claim(ClaimTypes.Role, r));
 
-                var identity = new ClaimsIdentity(claims, "HeaderAuth");
+                var identity = new ClaimsIdentity(claims, "headerAuth");
                 context.User = new ClaimsPrincipal(identity);
             }
         }

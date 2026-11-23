@@ -3,6 +3,8 @@ using DataAccessLayer.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BusinessLayer.DTOs.Requests;
+using BusinessLayer.DTOs.Responses;
 
 namespace BusinessLayer.Services{
     public class BookService{
@@ -28,7 +30,11 @@ namespace BusinessLayer.Services{
             if (_bookRepo.ExistsByIsbn(isbn))
                 return (false, $"book with ISBN '{isbn}' already exists.", null);
 
-            var book = new Book(isbn.Trim(), title.Trim(), author.Trim()) {
+            var book = new Book {
+                BookId = Guid.NewGuid(),
+                ISBN = isbn.Trim(),
+                Title = title.Trim(),
+                Author = author.Trim(),
                 AvailableCopies = copies
             };
 

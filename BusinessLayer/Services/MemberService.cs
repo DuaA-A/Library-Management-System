@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using DataAccessLayer.Repositories;
 using DataAccessLayer.Entitiies;
-
+using BusinessLayer.DTOs.Requests;
+using BusinessLayer.DTOs.Responses;
 namespace BusinessLayer.Services{
     public class MemberService{
         private readonly MemberRepository _memberRepo;
@@ -26,8 +27,10 @@ namespace BusinessLayer.Services{
         }
 
         public Member CreateMemberForUser(Guid userId, bool isPremiumMember){
-            var member = new Member(isPremiumMember){
+            var member = new Member {
+                MemberId = Guid.NewGuid(),
                 UserId = userId,
+                IsPremiumMember = isPremiumMember,
                 MaxBorrowedBooks = isPremiumMember ? 5 : 3
             };
 

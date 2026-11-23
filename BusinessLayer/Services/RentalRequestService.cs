@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using BusinessLayer.DTOs;
 using DataAccessLayer.Entitiies;
 using DataAccessLayer.Entitiies.Enums;
 using DataAccessLayer.Repositories;
-
+using BusinessLayer.DTOs.Requests;
+using BusinessLayer.DTOs.Responses;
 namespace BusinessLayer.Services{
     public class RentalRequestService{
         private readonly RentalRequestRepository _rentalRepo;
@@ -25,7 +25,7 @@ namespace BusinessLayer.Services{
             _loanRepo = loanRepo;
         }
 
-        public (bool Success, string Message, RentalRequestDto? Request) RequestRental(Guid memberId, Guid bookId){
+        public (bool Success, string Message, RentalRequestResponse? Request) RequestRental(Guid memberId, Guid bookId){
             var member = _memberRepo.GetMemberById(memberId);
             if (member == null)
                 return (false, "member profile not found", null);
@@ -56,7 +56,7 @@ namespace BusinessLayer.Services{
             if (!added)
                 return (false, "failed to submit rental request", null);
 
-            var dto = new RentalRequestDto{
+            var dto = new RentalRequestResponse{
                 RentalRequestId = rentalRequest.RentalRequestId,
                 BookId = book.BookId,
                 BookTitle = book.Title,
@@ -71,9 +71,9 @@ namespace BusinessLayer.Services{
             return (true, "rental request submitted successfully", dto);
         }
 
-        public List<RentalRequestDto> GetPendingRequests(){
+        public List<RentalRequestResponse> GetPendingRequests(){
             var pending = _rentalRepo.GetPendingRequests();
-            return pending.Select(r => new RentalRequestDto{
+            return pending.Select(r => new RentalRequestResponse{
                 RentalRequestId = r.RentalRequestId,
                 BookId = r.BookId,
                 BookTitle = r.Book?.Title ?? "unknown book",
@@ -109,10 +109,17 @@ namespace BusinessLayer.Services{
             book.AvailableCopies -= 1;
             _bookRepo.UpdateBook(book);
 
-            var loan = new Loan(request.BookId, request.MemberId, DateTime.UtcNow, DateTime.UtcNow.AddDays(14));
+            var loan = new Loan {
+                LoanId = Guid.NewGuid(),
+                BookId = request.BookId,
+                MemberId = request.MemberId,
+                LoanDate = DateTime.UtcNow,
+                DueDate = DateTime.UtcNow.AddDays(14),
+                Status = LoanStatus.Active
+            };
             _loanRepo.AddLoan(loan);
 
-            return (true, $"rental request approved.. 1 copy allocated.. active loan created until {loan.DueDate:yyyy-MM-dd}.");
+            return (true, $"rental request approved. loan created until {loan.DueDate:yyyy-MM-dd}.");
         }
 
         public (bool Success, string Message) RejectRentalRequest(Guid requestId){
@@ -130,9 +137,9 @@ namespace BusinessLayer.Services{
             return (true, "rental request rejected.. available copies remain unchanged");
         }
 
-        public List<RentalRequestDto> GetUserRentalRequests(Guid memberId){
+        public List<RentalRequestResponse> GetUserRentalRequests(Guid memberId){
             var requests = _rentalRepo.GetByMemberId(memberId);
-            return requests.Select(r => new RentalRequestDto {
+            return requests.Select(r => new RentalRequestResponse {
                 RentalRequestId = r.RentalRequestId,
                 BookId = r.BookId,
                 BookTitle = r.Book?.Title ?? "unknown Book",
