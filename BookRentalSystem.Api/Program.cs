@@ -79,10 +79,9 @@ app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "Book Rental System API v1");
-    c.RoutePrefix = string.Empty; // Serves Swagger UI at the root: http://localhost:5029/
+    c.RoutePrefix = string.Empty;
 });
 
-// app.UseHttpsRedirection(); // Commented out for smooth local HTTP development
 app.UseAuthentication();
 app.UseAuthorization();
 

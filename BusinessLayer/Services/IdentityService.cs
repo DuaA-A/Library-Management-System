@@ -50,9 +50,9 @@ namespace BusinessLayer.Services {
             if (!await _roleManager.RoleExistsAsync(UserRole))
                 await _roleManager.CreateAsync(new IdentityRole<Guid>(UserRole));
 
-            var existingAdmins = await _userManager.GetUsersInRoleAsync(SuperAdminRole);
-            if (existingAdmins.Count == 0) {
-                var adminUser = new ApplicationUser {
+            var adminUser = await _userManager.FindByEmailAsync(adminEmail);
+            if (adminUser == null) {
+                adminUser = new ApplicationUser {
                     Id = Guid.NewGuid(),
                     UserName = adminEmail,
                     Email = adminEmail,
@@ -61,18 +61,14 @@ namespace BusinessLayer.Services {
                 };
 
                 var result = await _userManager.CreateAsync(adminUser, adminPassword);
-                if (result.Succeeded){
-                    await _userManager.AddToRoleAsync(adminUser, SuperAdminRole);
-                    await _userManager.AddToRoleAsync(adminUser, AdminRole);
+            }
 
-                    var member = new Member {
-                        MemberId = Guid.NewGuid(),
-                        UserId = adminUser.Id,
-                        IsPremiumMember = true,
-                        MaxBorrowedBooks = 10
-                    };
-                    _memberRepo.AddMember(member);
-                }
+            if (adminUser != null) {
+                if (!await _userManager.IsInRoleAsync(adminUser, SuperAdminRole))
+                    await _userManager.AddToRoleAsync(adminUser, SuperAdminRole);
+
+                if (!await _userManager.IsInRoleAsync(adminUser, AdminRole))
+                    await _userManager.AddToRoleAsync(adminUser, AdminRole);
             }
         }
 
@@ -162,19 +158,11 @@ namespace BusinessLayer.Services {
 
             await _userManager.AddToRoleAsync(adminUser, AdminRole);
 
-            var member = new Member {
-                MemberId = Guid.NewGuid(),
-                UserId = adminUser.Id,
-                IsPremiumMember = true,
-                MaxBorrowedBooks = 10
-            };
-            _memberRepo.AddMember(member);
-
             return new AuthResponse{
                 Success = true,
                 Message = "admin created successfully",
                 UserId = adminUser.Id,
-                MemberId = member.MemberId,
+                MemberId = null,
                 FullName = adminUser.FullName,
                 Email = adminUser.Email,
                 Roles = new List<string> { AdminRole }
