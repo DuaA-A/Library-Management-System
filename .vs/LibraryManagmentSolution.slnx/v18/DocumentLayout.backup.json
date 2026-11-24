@@ -1,0 +1,283 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F0940FAD-6095-BF06-908D-F4CBB4A57923}|BookRentalSystem.Api\\BookRentalSystem.Api.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\bookrentalsystem.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0940FAD-6095-BF06-908D-F4CBB4A57923}|BookRentalSystem.Api\\BookRentalSystem.Api.csproj|solutionrelative:bookrentalsystem.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\dtos\\requests\\createrentalrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\dtos\\requests\\createrentalrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\dtos\\requests\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\dtos\\requests\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\services\\identityservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\services\\identityservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\services\\rentalrequestservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\services\\rentalrequestservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\services\\loanservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\services\\loanservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\services\\bookservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\services\\bookservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\dtos\\responses\\authresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\dtos\\responses\\authresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\dtos\\responses\\loanresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\dtos\\responses\\loanresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\dtos\\responses\\bookresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\dtos\\responses\\bookresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\dtos\\responses\\rentalrequestresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\dtos\\responses\\rentalrequestresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\dtos\\requests\\createbookrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\dtos\\requests\\createbookrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\dtos\\requests\\borrowbookrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\dtos\\requests\\borrowbookrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\businesslayer\\dtos\\requests\\createadminrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{435E5CD0-6605-4432-9BEC-A612A27A00AF}|BusinessLayer\\BusinessLayer.csproj|solutionrelative:businesslayer\\dtos\\requests\\createadminrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|d:\\users\\duaa.abdelazim\\desktop\\pulse-.net-internship\\librarymanagment\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{580BFDB2-E058-3F8D-B1F2-E47B41301DF2}|LibraryManagment\\LibraryManagment.csproj|solutionrelative:librarymanagment\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BookRentalSystem.Api\\Program.cs",
+              "RelativeDocumentMoniker": "BookRentalSystem.Api\\Program.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BookRentalSystem.Api\\Program.cs",
+              "RelativeToolTip": "BookRentalSystem.Api\\Program.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAABYAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T11:54:04.026Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CreateRentalRequest.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Requests\\CreateRentalRequest.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\DTOs\\Requests\\CreateRentalRequest.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Requests\\CreateRentalRequest.cs",
+              "RelativeToolTip": "BusinessLayer\\DTOs\\Requests\\CreateRentalRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T15:16:14.907Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IdentityService.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\Services\\IdentityService.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\Services\\IdentityService.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\Services\\IdentityService.cs",
+              "RelativeToolTip": "BusinessLayer\\Services\\IdentityService.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAADwv0oAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T11:28:57.961Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LoginRequest.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Requests\\LoginRequest.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\DTOs\\Requests\\LoginRequest.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Requests\\LoginRequest.cs",
+              "RelativeToolTip": "BusinessLayer\\DTOs\\Requests\\LoginRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T22:53:49.279Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RentalRequestService.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\Services\\RentalRequestService.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\Services\\RentalRequestService.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\Services\\RentalRequestService.cs",
+              "RelativeToolTip": "BusinessLayer\\Services\\RentalRequestService.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAA5wB0AAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T11:29:20.032Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LoanService.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\Services\\LoanService.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\Services\\LoanService.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\Services\\LoanService.cs",
+              "RelativeToolTip": "BusinessLayer\\Services\\LoanService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T11:29:08.063Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BookService.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\Services\\BookService.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\Services\\BookService.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\Services\\BookService.cs",
+              "RelativeToolTip": "BusinessLayer\\Services\\BookService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T11:28:34.777Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AuthResponse.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Responses\\AuthResponse.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\DTOs\\Responses\\AuthResponse.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Responses\\AuthResponse.cs",
+              "RelativeToolTip": "BusinessLayer\\DTOs\\Responses\\AuthResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T15:17:00.177Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "LoanResponse.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Responses\\LoanResponse.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\DTOs\\Responses\\LoanResponse.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Responses\\LoanResponse.cs",
+              "RelativeToolTip": "BusinessLayer\\DTOs\\Responses\\LoanResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T15:30:39.187Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "BookResponse.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Responses\\BookResponse.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\DTOs\\Responses\\BookResponse.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Responses\\BookResponse.cs",
+              "RelativeToolTip": "BusinessLayer\\DTOs\\Responses\\BookResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T15:17:29.82Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RentalRequestResponse.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Responses\\RentalRequestResponse.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\DTOs\\Responses\\RentalRequestResponse.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Responses\\RentalRequestResponse.cs",
+              "RelativeToolTip": "BusinessLayer\\DTOs\\Responses\\RentalRequestResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T15:48:53.929Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "CreateBookRequest.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Requests\\CreateBookRequest.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\DTOs\\Requests\\CreateBookRequest.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Requests\\CreateBookRequest.cs",
+              "RelativeToolTip": "BusinessLayer\\DTOs\\Requests\\CreateBookRequest.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T14:45:46.494Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "BorrowBookRequest.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Requests\\BorrowBookRequest.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\DTOs\\Requests\\BorrowBookRequest.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Requests\\BorrowBookRequest.cs",
+              "RelativeToolTip": "BusinessLayer\\DTOs\\Requests\\BorrowBookRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T15:13:57.926Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CreateAdminRequest.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Requests\\CreateAdminRequest.cs",
+              "RelativeDocumentMoniker": "BusinessLayer\\DTOs\\Requests\\CreateAdminRequest.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\BusinessLayer\\DTOs\\Requests\\CreateAdminRequest.cs",
+              "RelativeToolTip": "BusinessLayer\\DTOs\\Requests\\CreateAdminRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T14:44:36.204Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\LibraryManagment\\Program.cs",
+              "RelativeDocumentMoniker": "LibraryManagment\\Program.cs",
+              "ToolTip": "D:\\Users\\duaa.abdelazim\\Desktop\\Pulse-.Net-Internship\\LibraryManagment\\Program.cs",
+              "RelativeToolTip": "LibraryManagment\\Program.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAAAC0AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T14:40:30.046Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

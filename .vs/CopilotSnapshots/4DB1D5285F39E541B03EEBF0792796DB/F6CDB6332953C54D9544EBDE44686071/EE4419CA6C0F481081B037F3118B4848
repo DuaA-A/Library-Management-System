@@ -1,0 +1,4 @@
+﻿# Copilot Instructions
+
+## Project Guidelines
+- User prefers guided, explanatory learning: before asking them to run commands or write code, explain what each command/concept does and why it is needed, especially for EF Core.

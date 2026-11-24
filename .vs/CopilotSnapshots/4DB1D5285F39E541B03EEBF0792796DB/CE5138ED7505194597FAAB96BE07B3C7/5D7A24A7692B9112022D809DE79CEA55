@@ -1,0 +1,67 @@
+﻿using LibraryManagment.Data;
+using LibraryManagment.Entitiies;
+using Microsoft.EntityFrameworkCore;
+
+namespace LibraryManagment.Repositories{
+    public class LoanRepository{
+        // Instead of private List<Loan>, we now have a reference to the database context
+        private readonly LibraryDbContext _context;
+
+        // Constructor receives the shared DbContext from Program
+        public LoanRepository(LibraryDbContext context){
+            _context = context;
+        }
+
+        // Add a new loan to the database
+        // Returns true if successful, false if there was a problem
+        public bool AddLoan(Loan loan){
+            if (loan == null)
+                return false;
+
+            if (loan.Book == null || loan.Member == null)
+                return false;
+
+            if (loan.LoanId == Guid.Empty)
+                return false;
+
+            // Check if a loan with this ID already exists in the database
+            if (_context.Loans.Any(existingLoan => existingLoan.LoanId == loan.LoanId))
+                return false;
+
+            // Add loan to the DbSet (tracks it for database insertion)
+            _context.Loans.Add(loan);
+
+            // SaveChanges() sends the INSERT command to PostgreSQL
+            _context.SaveChanges();
+
+            return true;
+        }
+
+        // Get all loans from the database
+        // .Include(l => l.Book) loads the related Book object (important for displaying loan info)
+        // .Include(l => l.Member) loads the related Member object
+        // Without Include, Book and Member would be null even though they're in the database
+        // AsNoTracking() for read-only list retrieval
+        // ToList() converts the database query result to a C# List
+        public List<Loan> GetAllLoans(){
+            return _context.Loans
+                .Include(l => l.Book)
+                .Include(l => l.Member)
+                .AsNoTracking()
+                .ToList();
+        }
+
+        // Get a specific loan by its ID
+        // Include(s) load the related Book and Member data
+        // FirstOrDefault returns the loan if found, or null if not
+        public Loan? GetLoanById(Guid loanId){
+            if (loanId == Guid.Empty)
+                return null;
+
+            return _context.Loans
+                .Include(l => l.Book)
+                .Include(l => l.Member)
+                .FirstOrDefault(l => l.LoanId == loanId);
+        }
+    }
+}

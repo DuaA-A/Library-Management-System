@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using LibraryManagment.Entitiies.Enums;
+
+namespace LibraryManagment.Entitiies{
+    public class Loan{
+        public Guid LoanId { get; private set; }// in the constructor
+        public Book Book { get; private set; }
+        public Member Member { get; private set; }
+        public DateTime LoanDate { get; private set; }
+        public DateTime DueDate { get; private set; }
+        public DateTime? ActualReturnDate { get; set; } = null;
+        public LoanStatus loanStatus { get; private set; }
+
+        private Loan()
+        {
+        }
+
+        public Loan(Book book, Member member, DateTime loanDate, DateTime dueDate){
+            LoanId = Guid.NewGuid();
+            Book = book;
+            Member = member;
+            LoanDate = loanDate;
+            DueDate = dueDate;//don't force chnage the database, AddDays(14) ==> put it in the service layer 
+            loanStatus = LoanStatus.Active;
+
+        }
+
+
+
+    }
+}

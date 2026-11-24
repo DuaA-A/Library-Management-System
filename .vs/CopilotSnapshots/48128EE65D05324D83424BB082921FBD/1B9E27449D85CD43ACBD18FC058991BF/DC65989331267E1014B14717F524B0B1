@@ -1,0 +1,24 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace DataAccessLayer.Entitiies{
+    public class Member{
+        public Guid MemberId { get; private set; }
+        public string Name { get; set; } = string.Empty; // Added Name property
+        public int maxBorrowedBooks { get; set; } 
+        public bool isPremiumMember { get; set; } = false;
+
+        public Guid UserId { get; set; }
+        public ApplicationUser User { get; set; } = null!;
+        public ICollection<RentalRequest> RentalRequests { get; set; } = new List<RentalRequest>();
+
+        private Member() { }
+
+        public Member(string name, bool isPremiumMember){
+            MemberId = Guid.NewGuid();
+            Name = name;
+            this.isPremiumMember = isPremiumMember;
+        }
+    }
+}

@@ -1,0 +1,35 @@
+﻿using LibraryManagment.Entitiies;
+
+namespace LibraryManagment.Repositories{
+    public class LoanRepository{
+        private readonly List<Loan> Loans = new();
+
+        public bool AddLoan(Loan loan){
+            if (loan == null)
+                return false;
+
+            if (loan.Book == null || loan.Member == null)
+                return false;
+
+            if (loan.LoanId == Guid.Empty)
+                return false;
+
+            if (Loans.Exists(existingLoan => existingLoan.LoanId == loan.LoanId))
+                return false;
+
+            Loans.Add(loan);
+            return true;
+        }
+
+        public List<Loan> GetAllLoans(){
+            return new List<Loan>(Loans);
+        }
+
+        public Loan? GetLoanById(Guid loanId){
+            if (loanId == Guid.Empty)
+                return null;
+
+            return Loans.Find(l => l.LoanId == loanId);
+        }
+    }
+}

@@ -1,0 +1,33 @@
+﻿using LibraryManagment.Entitiies;
+
+namespace LibraryManagment.Repositories{
+    public class BookRepository{
+        private readonly List<Book> Books = new();
+
+        public void AddBook(Book book){
+            ArgumentNullException.ThrowIfNull(book);
+
+            if (string.IsNullOrWhiteSpace(book.ISBN))
+                throw new ArgumentException("Book ISBN cannot be empty.", nameof(book));
+
+            if (Books.Exists(existingBook =>
+                    string.Equals(existingBook.ISBN, book.ISBN, StringComparison.OrdinalIgnoreCase)))
+                throw new InvalidOperationException($"A book with ISBN '{book.ISBN}' already exists.");
+
+            Books.Add(book);
+        }
+
+        public List<Book> GetAllBooks(){
+            return new List<Book>(Books);
+        }
+
+        public Book? GetBookById(string isbn){ 
+            if (string.IsNullOrWhiteSpace(isbn))
+                throw new ArgumentException("ISBN cannot be empty.", nameof(isbn));
+
+            return Books.Find(b => b.ISBN == isbn);
+        }
+
+
+    }
+}

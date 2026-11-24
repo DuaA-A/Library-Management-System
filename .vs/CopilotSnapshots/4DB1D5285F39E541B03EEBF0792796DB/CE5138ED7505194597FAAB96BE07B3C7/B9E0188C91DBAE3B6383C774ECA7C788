@@ -1,0 +1,53 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using LibraryManagment.Data;
+using LibraryManagment.Entitiies;
+
+namespace LibraryManagment.Repositories{
+    public class MemberRepository{
+        // Instead of private List<Member>, we now have a reference to the database context
+        private readonly LibraryDbContext _context;
+
+        // Constructor receives the shared DbContext from Program
+        // This way all repositories use the same database connection
+        public MemberRepository(LibraryDbContext context){
+            _context = context;
+        }
+
+        // Changed to bool return so callers know if it succeeded
+        // Returns true if member was added, false if there was a problem
+        public bool AddMember(Member member){
+            // Validate: member cannot be null
+            if (member == null){
+                return false;
+            }
+
+            // Add member to the DbSet (tracks it for database insertion)
+            _context.Members.Add(member);
+
+            // SaveChanges() sends the INSERT command to PostgreSQL
+            _context.SaveChanges();
+
+            return true;
+        }
+
+        // AsNoTracking() tells EF Core we won't modify these members
+        // This makes reading slightly faster since EF doesn't need to track changes
+        // ToList() converts the IQueryable to a List in memory
+        public List<Member> GetAllMembers(){
+            return _context.Members.AsNoTracking().ToList();
+        }
+
+        // FirstOrDefault returns the member if found, or null if not found
+        // It queries the database for matching MemberId
+        public Member? GetMemberById(Guid memberId){
+            if (memberId == Guid.Empty){
+                return null;
+            }
+
+            return _context.Members.FirstOrDefault(m => m.MemberId == memberId);
+        }
+    }
+
+}

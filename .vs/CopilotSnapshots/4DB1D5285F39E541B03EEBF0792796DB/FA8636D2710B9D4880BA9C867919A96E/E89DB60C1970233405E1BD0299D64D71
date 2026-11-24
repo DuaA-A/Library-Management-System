@@ -1,0 +1,36 @@
+﻿using LibraryManagment.Entitiies;
+
+namespace LibraryManagment.Repositories{
+    public class BookRepository{
+        private readonly List<Book> Books = new();
+
+        public bool AddBook(Book book){
+            if (book == null)
+                return false;
+
+            if (string.IsNullOrWhiteSpace(book.ISBN))
+                return false;
+
+            if (Books.Exists(existingBook =>
+                    string.Equals(existingBook.ISBN, book.ISBN, StringComparison.OrdinalIgnoreCase)))
+                return false;
+
+            Books.Add(book);
+            return true;
+        }
+
+        public List<Book> GetAllBooks(){
+            return new List<Book>(Books);
+        }
+
+        public Book? GetBookById(string isbn){ 
+            if (string.IsNullOrWhiteSpace(isbn))
+                return null;
+
+            return Books.Find(book =>
+                string.Equals(book.ISBN, isbn, StringComparison.OrdinalIgnoreCase));
+        }
+
+
+    }
+}
