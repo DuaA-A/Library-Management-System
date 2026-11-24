@@ -1,12 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Text;
 using Microsoft.AspNetCore.Identity;
 
-namespace DataAccessLayer.Entitiies{
+namespace DataAccessLayer.Entitiies
+{
     public class ApplicationUser : IdentityUser<Guid> 
     {
         public string FullName { get; set; } = string.Empty;
-        public Member? MemberProfile { get; set; }
+        public Membership? Membership { get; set; }
+        public ICollection<RentalRequest> RentalRequests { get; set; } = new List<RentalRequest>();
+        public ICollection<Loan> Loans { get; set; } = new List<Loan>();
     }
 }

@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace BusinessLayer.DTOs.Requests
 {
@@ -11,7 +9,6 @@ namespace BusinessLayer.DTOs.Requests
         public Guid BookId { get; set; }
 
         [Required]
-        public Guid MemberId { get; set; }
-
+        public Guid UserId { get; set; }
     }
 }

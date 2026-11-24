@@ -1,3 +1,4 @@
+using System;
 using System.Security.Claims;
 using BusinessLayer.DTOs.Requests;
 using BusinessLayer.Services;
@@ -12,26 +13,17 @@ namespace BookRentalSystem.Api.Controllers
     public class RentalRequestsController : ControllerBase
     {
         private readonly RentalRequestService _rentalService;
-        private readonly MemberService _memberService;
 
-        public RentalRequestsController(RentalRequestService rentalService, MemberService memberService)
+        public RentalRequestsController(RentalRequestService rentalService)
         {
             _rentalService = rentalService;
-            _memberService = memberService;
         }
 
-        private Guid? GetCurrentMemberId()
+        private Guid? GetCurrentUserId()
         {
-            var memberIdClaim = User.FindFirst("MemberId")?.Value;
-            if (Guid.TryParse(memberIdClaim, out var memberId))
-                return memberId;
-
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (Guid.TryParse(userIdClaim, out var userId))
-            {
-                var member = _memberService.GetMemberByUserId(userId);
-                return member?.MemberId;
-            }
+                return userId;
 
             return null;
         }
@@ -40,11 +32,11 @@ namespace BookRentalSystem.Api.Controllers
         [HttpPost]
         public IActionResult RequestRental([FromBody] CreateRentalRequest request)
         {
-            var memberId = GetCurrentMemberId();
-            if (memberId == null)
-                return Unauthorized(new { Message = "Authenticated member profile not found. Please log in as a registered user." });
+            var userId = GetCurrentUserId();
+            if (userId == null)
+                return Unauthorized(new { Message = "User identity not found in token. Please log in again." });
 
-            var result = _rentalService.RequestRental(memberId.Value, request.BookId);
+            var result = _rentalService.RequestRental(userId.Value, request.BookId);
             if (!result.Success)
                 return BadRequest(new { Message = result.Message });
 
@@ -55,15 +47,15 @@ namespace BookRentalSystem.Api.Controllers
         [HttpGet("my-requests")]
         public IActionResult GetMyRequests()
         {
-            var memberId = GetCurrentMemberId();
-            if (memberId == null)
-                return Unauthorized(new { Message = "Authenticated member profile not found." });
+            var userId = GetCurrentUserId();
+            if (userId == null)
+                return Unauthorized(new { Message = "User identity not found in token." });
 
-            var requests = _rentalService.GetUserRentalRequests(memberId.Value);
+            var requests = _rentalService.GetUserRentalRequests(userId.Value);
             return Ok(requests);
         }
 
-        [Authorize(Roles = "admin")]
+        [Authorize(Roles = "admin,SuperAdmin")]
         [HttpGet("pending")]
         public IActionResult GetPendingRequests()
         {
@@ -71,7 +63,7 @@ namespace BookRentalSystem.Api.Controllers
             return Ok(pending);
         }
 
-        [Authorize(Roles = "admin")]
+        [Authorize(Roles = "admin,SuperAdmin")]
         [HttpPut("{id:guid}/approve")]
         public IActionResult Approve(Guid id)
         {
@@ -82,7 +74,7 @@ namespace BookRentalSystem.Api.Controllers
             return Ok(new { Message = result.Message });
         }
 
-        [Authorize(Roles = "admin")]
+        [Authorize(Roles = "admin,SuperAdmin")]
         [HttpPut("{id:guid}/reject")]
         public IActionResult Reject(Guid id)
         {

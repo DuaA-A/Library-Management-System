@@ -17,7 +17,8 @@ builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseNpgsql(connectionString));
 
 var jwtSection = builder.Configuration.GetSection("Jwt");
-var keyBytes = Encoding.UTF8.GetBytes(jwtSection["Key"]!);
+var keyString = jwtSection["Key"] ?? jwtSection["key"]!;
+var keyBytes = Encoding.UTF8.GetBytes(keyString);
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>{
     options.Password.RequireDigit = false;
@@ -29,7 +30,6 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>{
 })
 .AddEntityFrameworkStores<LibraryDbContext>()
 .AddDefaultTokenProviders();
-
 
 builder.Services.AddAuthentication(options =>
 {
@@ -54,17 +54,17 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("SuperAdminOnly", policy => policy.RequireRole(IdentityService.SuperAdminRole));
-    options.AddPolicy("AdminOnly", policy => policy.RequireRole(IdentityService.AdminRole));
+    options.AddPolicy("AdminOnly", policy => policy.RequireRole(IdentityService.AdminRole, IdentityService.SuperAdminRole));
     options.AddPolicy("UserOnly", policy => policy.RequireRole(IdentityService.UserRole));
 });
 
 builder.Services.AddScoped<BookRepository>();
-builder.Services.AddScoped<MemberRepository>();
+builder.Services.AddScoped<MembershipRepository>();
 builder.Services.AddScoped<LoanRepository>();
 builder.Services.AddScoped<RentalRequestRepository>();
 
 builder.Services.AddScoped<BookService>();
-builder.Services.AddScoped<MemberService>();
+builder.Services.AddScoped<MembershipService>();
 builder.Services.AddScoped<LoanService>();
 builder.Services.AddScoped<RentalRequestService>();
 builder.Services.AddScoped<IdentityService>();
@@ -101,4 +101,3 @@ using(var scope = app.Services.CreateScope()){
 }
 
 await app.RunAsync();
-

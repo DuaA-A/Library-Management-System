@@ -18,7 +18,7 @@ namespace BusinessLayer.Services {
     public class IdentityService {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole<Guid>> _roleManager;
-        private readonly MemberRepository _memberRepo;
+        private readonly MembershipRepository _membershipRepo;
         private readonly LibraryDbContext _context;
         private readonly IConfiguration _configuration;
     
@@ -29,13 +29,13 @@ namespace BusinessLayer.Services {
         public IdentityService(
             UserManager<ApplicationUser> userManager,
             RoleManager<IdentityRole<Guid>> roleManager,
-            MemberRepository memberRepo,
+            MembershipRepository membershipRepo,
             LibraryDbContext context,
             IConfiguration configuration)
         {
             _userManager = userManager;
             _roleManager = roleManager;
-            _memberRepo = memberRepo;
+            _membershipRepo = membershipRepo;
             _context = context;
             _configuration = configuration;
         }
@@ -105,20 +105,21 @@ namespace BusinessLayer.Services {
 
             await _userManager.AddToRoleAsync(user, UserRole);
 
-            var member = new Member {
-                MemberId = Guid.NewGuid(),
+            var membership = new Membership {
+                MembershipId = Guid.NewGuid(),
                 UserId = user.Id,
                 IsPremiumMember = dto.IsPremiumMember,
-                MaxBorrowedBooks = dto.IsPremiumMember ? 5 : 3
+                MaxBorrowedBooks = dto.IsPremiumMember ? 5 : 3,
+                CreatedAt = DateTime.UtcNow
             };
 
-            _memberRepo.AddMember(member);
+            _membershipRepo.AddMembership(membership);
 
             return new AuthResponse {
                 Success = true,
                 Message = "user registered successfully",
                 UserId = user.Id,
-                MemberId = member.MemberId,
+                MembershipId = membership.MembershipId,
                 FullName = user.FullName,
                 Email = user.Email,
                 Roles = new List<string> { UserRole }
@@ -162,7 +163,7 @@ namespace BusinessLayer.Services {
                 Success = true,
                 Message = "admin created successfully",
                 UserId = adminUser.Id,
-                MemberId = null,
+                MembershipId = null,
                 FullName = adminUser.FullName,
                 Email = adminUser.Email,
                 Roles = new List<string> { AdminRole }
@@ -182,30 +183,33 @@ namespace BusinessLayer.Services {
                 return new AuthResponse { Success = false, Message = "invalid credentials" };
 
             var roles = await _userManager.GetRolesAsync(user);
-            var member = _memberRepo.GetByUserId(user.Id);
-            var token = GenerateJwtToken(user, member, roles);  
+            var membership = _membershipRepo.GetByUserId(user.Id);
+            var token = GenerateJwtToken(user, membership, roles);  
             return new AuthResponse {
                 Success = true,
                 Message = "login successful.",
                 UserId = user.Id,
                 Token = token,
-                MemberId = member?.MemberId,
+                MembershipId = membership?.MembershipId,
                 FullName = user.FullName,
                 Email = user.Email ?? string.Empty,
                 Roles = roles
             };
         }
-        private string GenerateJwtToken(ApplicationUser user, Member? member, IList<string> roles ){
+
+        private string GenerateJwtToken(ApplicationUser user, Membership? membership, IList<string> roles ){
             var jwtsettings = _configuration.GetSection("Jwt");
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtsettings["key"]!));
+            var keyString = jwtsettings["Key"] ?? jwtsettings["key"]!;
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(keyString));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             var claims = new List<Claim>{
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-                new Claim(ClaimTypes.Email, user.Email?? string.Empty),
+                new Claim(ClaimTypes.Email, user.Email ?? string.Empty),
                 new Claim(ClaimTypes.Name, user.FullName ?? string.Empty),
             };
-            if(member != null)
-                claims.Add(new Claim("MemberId", member.MemberId.ToString()));
+
+            if (membership != null)
+                claims.Add(new Claim("MembershipId", membership.MembershipId.ToString()));
 
             foreach(var role in roles)
                 claims.Add(new Claim(ClaimTypes.Role, role));
@@ -214,7 +218,8 @@ namespace BusinessLayer.Services {
                 issuer: jwtsettings["Issuer"],
                 audience: jwtsettings["Audience"],
                 claims: claims,
-                expires: DateTime.UtcNow.AddMinutes(double.Parse(jwtsettings["DurationInMinutes"]??"60")), signingCredentials: creds
+                expires: DateTime.UtcNow.AddMinutes(double.Parse(jwtsettings["DurationInMinutes"] ?? "60")), 
+                signingCredentials: creds
             );
             return new JwtSecurityTokenHandler().WriteToken(token);
         }

@@ -1,20 +1,23 @@
-﻿using DataAccessLayer.Entitiies;
+using DataAccessLayer.Entitiies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-namespace DataAccessLayer.Data.Configurations;
-public class LoanConfigration : IEntityTypeConfiguration<Loan>{
-    public void Configure(EntityTypeBuilder<Loan> entity)
+
+namespace DataAccessLayer.Data.Configurations
+{
+    public class LoanConfigration : IEntityTypeConfiguration<Loan>
     {
+        public void Configure(EntityTypeBuilder<Loan> entity)
+        {
             entity.HasKey(loan => loan.LoanId);
 
             entity.HasOne(loan => loan.Book)
                 .WithMany()
-                .HasForeignKey("BookId")
+                .HasForeignKey(loan => loan.BookId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(loan => loan.Member)
-                .WithMany()
-                .HasForeignKey("MemberId")
+            entity.HasOne(loan => loan.User)
+                .WithMany(user => user.Loans)
+                .HasForeignKey(loan => loan.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             entity.Property(loan => loan.Status)
@@ -26,7 +29,6 @@ public class LoanConfigration : IEntityTypeConfiguration<Loan>{
 
             entity.Property(loan => loan.DueDate)
                 .IsRequired();
+        }
     }
-
-
 }

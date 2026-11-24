@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.Entitiies;
+using DataAccessLayer.Entitiies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -10,17 +10,12 @@ public class LibraryDbContext : IdentityDbContext<ApplicationUser, IdentityRole<
     }
 
     public DbSet<Book> Books => Set<Book>();
-
-    public DbSet<Member> Members => Set<Member>();
-
+    public DbSet<Membership> Memberships => Set<Membership>();
     public DbSet<Loan> Loans => Set<Loan>();
     public DbSet<RentalRequest> RentalRequests => Set<RentalRequest>();
 
-
     protected override void OnModelCreating(ModelBuilder modelBuilder){
-        
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(LibraryDbContext).Assembly);
-
     }
 }
